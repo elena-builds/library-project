@@ -7,5 +7,40 @@
     <script src="script.js" defer></script>
     <title>Library</title>
   </head>
-  <body></body>
+  <body>
+    <header>
+      <h2>Library</h2>
+      <dialog id="dialog">
+        <form method="dialog">
+          <p>
+            <label>
+              Title:
+              <input type="text" id="title" required />
+            </label>
+            <label>
+              Author:
+              <input type="text" id="author" required />
+            </label>
+            <label>
+              Pages:
+              <input type="number" id="pages" required />
+            </label>
+            <label>
+              Read:
+              <select id="read" required>
+                <option value="default">Choose…</option>
+                <option>Already read</option>
+                <option>Not read yet</option>
+              </select>
+            </label>
+          </p>
+          <button id="confirm-button">Confirm</button>
+        </form>
+      </dialog>
+      <button id="new-book-button" type="button">Add Book</button>
+    </header>
+    <main>
+      <div id="books-container"></div>
+    </main>
+  </body>
 </html>
