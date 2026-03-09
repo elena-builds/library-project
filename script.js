@@ -95,12 +95,52 @@ const pages = document.querySelector("#pages");
 const read = document.querySelector("#read");
 const form = document.querySelector("#book-form");
 
+title.addEventListener("input", () => {
+  if (title.validity.valueMissing) {
+    title.setCustomValidity("The title must be filled!");
+  } else {
+    title.setCustomValidity("");
+  }
+});
+
+author.addEventListener("input", () => {
+  if (author.validity.valueMissing) {
+    author.setCustomValidity("The author name must be filled!");
+  } else {
+    author.setCustomValidity("");
+  }
+});
+
+pages.addEventListener("input", () => {
+  if (pages.validity.valueMissing) {
+    pages.setCustomValidity("The pages must be filled!");
+  } else {
+    pages.setCustomValidity("");
+  }
+});
+
 addButton.addEventListener("click", () => {
   dialog.showModal();
 });
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
+
+  if (!title.checkValidity()) {
+    title.setCustomValidity("The title must be filled!");
+    title.reportValidity();
+    return;
+  }
+  if (!author.checkValidity()) {
+    author.setCustomValidity("The author name must be filled!");
+    author.reportValidity();
+    return;
+  }
+  if (!pages.checkValidity()) {
+    pages.setCustomValidity("The pages must be filled!");
+    pages.reportValidity();
+    return;
+  }
 
   const titleValue = title.value;
   const authorValue = author.value;
